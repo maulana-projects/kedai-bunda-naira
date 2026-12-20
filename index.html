@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-wi<dth, initial-scale=1">
+    <meta name="theme-color" content="#a90f16">
+    <meta name="description"
+        content="Kedai Bunda Naira — pilihan dimsum favorit di Surabaya. Pesan takeaway dan delivery melalui WhatsApp.">
+    <title>Kedai Bunda Naira | Dimsum Favorit</title>
+    <link rel="preload" as="image" href="assets/logo.png">
+    <style>
+        :root {
+            --red: #a90f16;
+            --wine: #781d24;
+            --wine-dark: #541419;
+            --cream: #fff4df;
+            --cream-deep: #f5e3c5;
+            --gold: #f2bd4b;
+            --ink: #3e2020;
+            --muted: #806b60;
+            --paper: #fffaf2;
+            --line: #eadcc5;
+            --shadow: 0 18px 45px rgba(72, 25, 20, .10)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px
+        }
+
+        body {
+            margin: 0;
+            background: var(--cream);
+            color: var(--ink);
+            font: 16px/1.65 Arial, Helvetica, sans-serif
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        img {
+            max-width: 100%;
+            display: block
+        }
+
+        .container {
+            width: min(1160px, 92%);
+            margin: auto
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(255, 248, 234, .96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .nav {
+            height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--wine);
+            font: italic bold 21px/1.05 Georgia, serif
+        }
+
+        .brand img {
+            width: 58px;
+            height: 58px;
+            object-fit: contain
+        }
+
+        .navlinks {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            font-size: 14px;
+            font-weight: 700
+        }
+
+        .navlinks a:hover {
+            color: var(--red)
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 13px 21px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--wine);
+            color: white;
+            font-weight: 700;
+            transition: .2s;
+            cursor: pointer
+        }
+
+        .btn:hover {
+            background: var(--red);
+            transform: translateY(-2px)
+        }
+
+        .btn.gold {
+            background: var(--gold);
+            color: #4b2520
+        }
+
+        .btn.outline {
+            background: transparent;
+            border: 1px solid rgba(255, 244, 223, .65);
+            color: var(--cream)
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 0;
+            background: none;
+            color: var(--wine);
+            font-size: 27px
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 82% 20%, #c82b30 0, #a90f16 48%, #741b20 100%);
+            color: var(--cream);
+            padding: 76px 0 86px
+        }
+
+        .hero:before {
+            content: "";
+            position: absolute;
+            width: 390px;
+            height: 390px;
+            border: 1px solid rgba(255, 220, 150, .24);
+            border-radius: 50%;
+            right: -140px;
+            top: -190px
+        }
+
+        .hero:after {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border: 1px solid rgba(255, 220, 150, .2);
+            border-radius: 50%;
+            left: -150px;
+            bottom: -160px
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.08fr .92fr;
+            align-items: center;
+            gap: 50px
+        }
+
+        .eyebrow {
+            color: #ffdc91;
+            text-transform: uppercase;
+            letter-spacing: 2.2px;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .hero h1 {
+            font: italic bold clamp(42px, 5.3vw, 70px)/1.04 Georgia, serif;
+            margin: 14px 0 20px;
+            max-width: 680px
+        }
+
+        .hero p {
+            max-width: 510px;
+            color: #ffead2;
+            font-size: 17px
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px
+        }
+
+        .hero-visual {
+            position: relative;
+            min-height: 390px;
+            display: grid;
+            place-items: center
+        }
+
+        .hero-logo {
+            width: min(390px, 85%);
+            filter: drop-shadow(0 24px 32px rgba(40, 0, 0, .28));
+            border-radius: 50%
+        }
+
+        .hero-stamp {
+            position: absolute;
+            bottom: 22px;
+            left: 0;
+            background: var(--cream);
+            color: var(--wine);
+            padding: 12px 17px;
+            border-radius: 13px;
+            box-shadow: var(--shadow);
+            font: italic bold 16px Georgia, serif
+        }
+
+        .section {
+            padding: 78px 0
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 38px
+        }
+
+        .kicker {
+            color: var(--red);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase
+        }
+
+        .section h2 {
+            font: italic bold clamp(34px, 4vw, 48px)/1.1 Georgia, serif;
+            color: var(--wine);
+            margin: 8px 0 10px
+        }
+
+        .section-head p {
+            margin: 0;
+            color: var(--muted)
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px
+        }
+
+        .product {
+            overflow: hidden;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 19px;
+            box-shadow: var(--shadow);
+            transition: .2s
+        }
+
+        .product:hover {
+            transform: translateY(-4px)
+        }
+
+        .product-photo {
+            height: 205px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #f5e4c8, #fff9ed);
+            color: #826d5e;
+            text-align: center;
+            padding: 18px;
+            font-size: 13px
+        }
+
+        .product-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .product-body {
+            padding: 17px
+        }
+
+        .product h3 {
+            font: italic bold 20px/1.2 Georgia, serif;
+            color: var(--wine);
+            margin: 0 0 8px
+        }
+
+        .product p {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 0 0 13px;
+            min-height: 42px
+        }
+
+        .price {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            background: #f7e9d2;
+            border-radius: 9px;
+            padding: 8px 10px;
+            font-size: 13px
+        }
+
+        .price strong {
+            color: var(--wine)
+        }
+
+        .order {
+            display: block;
+            margin-top: 12px;
+            text-align: center;
+            border-radius: 9px;
+            padding: 10px;
+            background: var(--wine);
+            color: #fff;
+            font-weight: 700;
+            font-size: 13px
+        }
+
+        .draft-note {
+            text-align: center;
+            color: #8b6f60;
+            font-size: 12px;
+            margin: 20px 0 0
+        }
+
+        .about {
+            background: #f7e7cd
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 55px;
+            align-items: center
+        }
+
+        .about-mark {
+            background: #fff9ed;
+            border-radius: 26px;
+            padding: 28px;
+            display: grid;
+            place-items: center;
+            box-shadow: var(--shadow)
+        }
+
+        .about-mark img {
+            width: min(310px, 90%)
+        }
+
+        .about h2 {
+            font: italic bold 44px/1.1 Georgia, serif;
+            color: var(--wine);
+            margin: 8px 0 16px
+        }
+
+        .about p {
+            color: #684c43
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+
+        .service {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 17px;
+            padding: 24px;
+            box-shadow: var(--shadow)
+        }
+
+        .service .symbol {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #f4dfbd;
+            display: grid;
+            place-items: center;
+            color: var(--wine);
+            font-size: 23px;
+            margin-bottom: 13px
+        }
+
+        .service h3 {
+            font: italic bold 21px Georgia, serif;
+            color: var(--wine);
+            margin: 0 0 6px
+        }
+
+        .service p {
+            font-size: 14px;
+            color: var(--muted);
+            margin: 0
+        }
+
+        .contact {
+            background: var(--wine);
+            color: var(--cream);
+            text-align: center;
+            padding: 72px 0
+        }
+
+        .contact h2 {
+            font: italic bold clamp(34px, 4vw, 48px)/1.1 Georgia, serif;
+            margin: 8px 0 12px
+        }
+
+        .contact p {
+            color: #f2d9bc;
+            max-width: 620px;
+            margin: 0 auto 24px
+        }
+
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+            color: #f8e6cc;
+            font-size: 14px
+        }
+
+        .contact-details span {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px
+        }
+
+        footer {
+            background: var(--wine-dark);
+            color: #f4ddc3;
+            padding: 22px 0;
+            font-size: 12px
+        }
+
+        .foot {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap
+        }
+
+        @media(max-width:900px) {
+            .products {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .hero-grid {
+                gap: 20px
+            }
+
+            .hero-visual {
+                min-height: 320px
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:650px) {
+            .nav {
+                height: 70px
+            }
+
+            .brand {
+                font-size: 18px
+            }
+
+            .brand img {
+                width: 48px;
+                height: 48px
+            }
+
+            .navlinks {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: #fff8ea;
+                padding: 18px 5%;
+                flex-direction: column;
+                align-items: flex-start;
+                border-bottom: 1px solid var(--line)
+            }
+
+            .navlinks.open {
+                display: flex
+            }
+
+            .menu-toggle {
+                display: block
+            }
+
+            .nav>.btn {
+                display: none
+            }
+
+            .hero {
+                padding: 50px 0 58px
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr
+            }
+
+            .hero h1 {
+                font-size: 46px
+            }
+
+            .hero-visual {
+                min-height: 260px
+            }
+
+            .hero-logo {
+                width: 250px
+            }
+
+            .hero-stamp {
+                left: 4px;
+                bottom: 0
+            }
+
+            .section {
+                padding: 58px 0
+            }
+
+            .products {
+                gap: 11px
+            }
+
+            .product-photo {
+                height: 145px
+            }
+
+            .product-body {
+                padding: 12px
+            }
+
+            .product h3 {
+                font-size: 17px
+            }
+
+            .product p {
+                font-size: 12px;
+                min-height: 0
+            }
+
+            .price {
+                font-size: 11px;
+                padding: 7px
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 28px
+            }
+
+            .about h2 {
+                font-size: 37px
+            }
+
+            .about-mark img {
+                width: 230px
+            }
+
+            .contact {
+                padding: 58px 0
+            }
+
+            .contact-details {
+                gap: 12px;
+                flex-direction: column;
+                align-items: center
+            }
+        }
+
+        @media(max-width:380px) {
+            .products {
+                grid-template-columns: 1fr
+            }
+
+            .product-photo {
+                height: 210px
+            }
+        }
+
+        /* PERBAIKAN UKURAN FOTO PRODUK */
+        .product-photo {
+            height: 205px !important;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            padding: 0;
+        }
+
+        .product-photo img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* UKURAN FOTO UNTUK HP */
+        @media (max-width: 650px) {
+            .product-photo {
+                height: 145px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container nav">
+            <a class="brand" href="#beranda"><img src="assets/logo.png"
+                    alt="Logo Kedai Bunda Naira"><span>Kedai<br>Bunda Naira</span></a>
+            <button class="menu-toggle" aria-label="Buka menu"
+                onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+            <nav class="navlinks"><a href="#beranda">Beranda</a><a href="#menu">Menu</a><a href="#tentang">Tentang
+                    Kami</a><a href="#kontak">Kontak</a></nav>
+            <a class="btn"
+                href="https://wa.me/6282228730007?text=Halo%20Kedai%20Bunda%20Naira%2C%20saya%20ingin%20memesan%20dimsum.">Pesan
+                Sekarang</a>
+        </div>
+    </header>
+    <main>
+        <section class="hero" id="beranda">
+            <div class="container hero-grid">
+                <div>
+                    <div class="eyebrow">Hangat • Lezat • Bikin ingin lagi</div>
+                    <h1>Dimsum Favorit,<br>Hangat Setiap Saat</h1>
+                    <p>Nikmati pilihan dimsum Kedai Bunda Naira. Pilih menu favoritmu dan pesan dengan mudah untuk
+                        takeaway atau delivery.</p>
+                    <div class="hero-actions"><a class="btn gold"
+                            href="https://wa.me/6282228730007?text=Halo%20Kedai%20Bunda%20Naira%2C%20saya%20ingin%20memesan%20dimsum.">Pesan
+                            via WhatsApp</a><a class="btn outline" href="#menu">Lihat Menu</a></div>
+                </div>
+                <div class="hero-visual"><img class="hero-logo" src="assets/logo.png" alt="Maskot Kedai Bunda Naira">
+                    <div class="hero-stamp">Sekali coba pasti suka ♡</div>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="menu">
+            <div class="container">
+                <div class="section-head">
+                    <div class="kicker">Pilihan menu</div>
+                    <h2>Menu Dimsum</h2>
+                    <p>Pilih menu favoritmu dan hubungi kami untuk pemesanan.</p>
+                </div>
+                <div class="products">
+                    <article class="product">
+                        <div class="product-photo"><img src="assets/dimsum-goreng-mentai.jpg"
+                                alt="Dimsum Goreng Mentai"></div>
+                        <div class="product-body">
+                            <h3>Dimsum Goreng Mentai</h3>
+                            <p>Dimsum goreng dengan sentuhan saus mentai.</p>
+                            <div class="price"><span>Isi 2 pcs</span><strong>Rp13.000*</strong></div><a class="order"
+                                href="https://wa.me/6282228730007?text=Halo%2C%20saya%20mau%20pesan%20Dimsum%20Goreng%20Mentai.">Pesan
+                                menu</a>
+                        </div>
+                    </article>
+                    <article class="product">
+                        <div class="product-photo">
+    <img src="assets/dimsum-kuah-creamy.jpg"
+         alt="Dimsum Kuah Creamy">
+</div>
+                        <div class="product-body">
+                            <h3>Dimsum Kuah Creamy</h3>
+                            <p>Dimsum dengan kuah creamy bercita rasa gurih.</p>
+                            <div class="price"><span>Isi 4 pcs</span><strong>Rp16.000*</strong></div><a class="order"
+                                href="https://wa.me/6282228730007?text=Halo%2C%20saya%20mau%20pesan%20Dimsum%20Kuah%20Creamy.">Pesan
+                                menu</a>
+                        </div>
+                    </article>
+                    <article class="product">
+                        <div class="product-photo">
+    <img src="assets/dimsum-kukus.jpg"
+         alt="Dimsum Kukus">
+</div>
+                        <div class="product-body">
+                            <h3>Dimsum Kukus</h3>
+                            <p>Dimsum kukus aneka warna.</p>
+                            <div class="price"><span>Per pcs</span><strong>Rp3.000*</strong></div><a class="order"
+                                href="https://wa.me/6282228730007?text=Halo%2C%20saya%20mau%20pesan%20Dimsum%20Kukus.">Pesan
+                                menu</a>
+                        </div>
+                    </article>
+                    <article class="product">
+                        <div class="product-photo">
+    <img src="assets/dimsum-mentai.jpg"
+         alt="Dimsum Mentai">
+</div>
+                        <div class="product-body">
+                            <h3>Dimsum Mentai</h3>
+                            <p>Dimsum dengan topping saus mentai.</p>
+                            <div class="price"><span>Isi 4 pcs</span><strong>Rp15.000*</strong></div><a class="order"
+                                href="https://wa.me/6282228730007?text=Halo%2C%20saya%20mau%20pesan%20Dimsum%20Mentai.">Pesan
+                                menu</a>
+                        </div>
+                    </article>
+                </div>
+                <p class="draft-note">*Harga masih menggunakan daftar lama dan harus dikonfirmasi sebelum website
+                    dipublikasikan.</p>
+            </div>
+        </section>
+        <section class="section about" id="tentang">
+            <div class="container about-grid">
+                <div class="about-mark"><img src="assets/logo.png" alt="Logo"></div>
+                <div>
+                    <div class="kicker">Kenalan dengan kami</div>
+                    <h2>Tentang Kedai Bunda Naira</h2>
+                    <p>Kedai Bunda Naira hadir untuk menemani waktu makan dan momen santaimu dengan pilihan dimsum yang
+                        beragam.</p>
+                    <p>Pilih menu yang kamu suka, lalu hubungi kami untuk melakukan pemesanan takeaway atau delivery.
+                    </p><a class="btn" href="#menu">Jelajahi Menu</a>
+                </div>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container">
+                <div class="section-head">
+                    <div class="kicker">Layanan kami</div>
+                    <h2>Pesan dengan Mudah</h2>
+                    <p>Pilih cara pemesanan yang sesuai kebutuhanmu.</p>
+                </div>
+                <div class="service-grid">
+                    <div class="service">
+                        <div class="symbol">↗</div>
+                        <h3>Takeaway</h3>
+                        <p>Pesan terlebih dahulu melalui WhatsApp, lalu ambil pesanan di outlet.</p>
+                    </div>
+                    <div class="service">
+                        <div class="symbol">⌁</div>
+                        <h3>Delivery</h3>
+                        <p>Hubungi kami melalui WhatsApp untuk menanyakan layanan pengantaran.</p>
+                    </div>
+                    <div class="service">
+                        <div class="symbol">◷</div>
+                        <h3>Jam Operasional</h3>
+                        <p>Buka setiap hari, pukul 15.00–22.00.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="contact" id="kontak">
+            <div class="container">
+                <div class="eyebrow">Sudah menentukan pilihan?</div>
+                <h2>Yuk, Pesan Sekarang!</h2>
+                <p>Hubungi Kedai Bunda Naira melalui WhatsApp untuk bertanya tentang menu atau melakukan pemesanan.</p>
+                <a class="btn gold"
+                    href="https://wa.me/6282228730007?text=Halo%20Kedai%20Bunda%20Naira%2C%20saya%20ingin%20bertanya%20dan%20memesan%20dimsum.">WhatsApp
+                    0822-2873-0007</a>
+                <div class="contact-details"><span>⌖ Jl. Kedinding Lor No.34, Surabaya</span><span>◷ Setiap hari •
+                        15.00–22.00</span></div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container foot"><span>© <span id="year"></span> Kedai Bunda Naira</span><span>Hangat • Lezat • Bikin
+                ingin lagi</span></div>
+    </footer>
+    <script>document.getElementById('year').textContent = new Date().getFullYear(); document.querySelectorAll('.navlinks a').forEach(a => a.addEventListener('click', () => document.querySelector('.navlinks').classList.remove('open')));</script>
+</body>
+
+</html>
